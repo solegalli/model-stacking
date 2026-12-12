@@ -1,0 +1,45 @@
+# Trained models (students create them with train_classifiers.py and train_regressors.py)
+models/
+models-regression/
+models-extreme/
+*.joblib
+*.pkl
+*.pickle
+
+# AutoGluon and H2O models
+autogluon-models*/
+AutogluonModels/
+h2o-models/
+
+# Data and intermediate files
+*.csv
+*.txt
+!requirements.txt
+*.parquet
+*.zip
+*.log
+
+# Logs created by the libraries
+catboost_info/
+lightning_logs/
+mlruns/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environments
+env/
+venv/
+.venv/
+.env
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
