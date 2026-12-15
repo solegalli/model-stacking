@@ -51,11 +51,12 @@ from fraud_data import load_fraud
 # The neural network warns when it stops at max_iter, which is what we want here
 warnings.filterwarnings("ignore", category=ConvergenceWarning)
 
-# Number of rows used to search the hyperparameters, and combinations tried per model
-SAMPLE_SIZE = 100_000
-N_ITER = 25
+# Number of rows used to search the hyperparameters, and combinations tried per model.
+# train_models_extreme.py uses them too
+SAMPLE_SIZE = 300_000
+N_ITER = 30
 
-# The same 5 folds for all the models
+# The same 5 folds for all the models, here and in train_models_extreme.py
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
 
 
@@ -187,12 +188,12 @@ def choose_n_trees(model, n_trees):
     return GridSearchCV(model, {"n_estimators": n_trees}, scoring="roc_auc", cv=cv, n_jobs=-1, refit=fewest_trees)
 
 
-# at most 500 trees in the forests, to keep their size manageable on the entire train set.
+# at most 1000 trees in the forests, to keep their size manageable on the entire train set.
 # AdaBoost uses very small trees, so it can have more
 n_trees = {
-    "random_forest": [50, 100, 200, 300, 500],
-    "extra_trees": [50, 100, 200, 300, 500],
-    "adaboost": [50, 100, 200, 300, 500, 750, 1000, 1500, 2000],
+    "random_forest": [200, 300, 500, 1000],
+    "extra_trees": [200, 300, 500, 1000],
+    "adaboost": [200, 300, 500, 750, 1000, 1500, 2000],
 }
 
 
