@@ -2,6 +2,7 @@
 models/
 models-regression/
 models-extreme/
+data-extreme/
 *.joblib
 *.pkl
 *.pickle
